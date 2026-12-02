@@ -3,21 +3,30 @@
 Local-first OSINT, file forensics, network diagnostics, heuristic analysis,
 local IOC matching, and report generation for iSH on iPad.
 
-## Install
+## Install in iSH
 
-1. Extract this ZIP in iSH's accessible Files location, or place the three files
-   (`install.sh`, `kickrocks`, `kickrocks.py`) in one folder.
-2. In iSH, `cd` into that folder.
-3. Run:
+The simplest route is to clone the repository into iSH and run the installer.
+Install Git if needed, then run:
 
 ```sh
-chmod +x install.sh
-./install.sh
+apk add git
+git clone https://github.com/darkside02229/kickrocks.git "$HOME/kickrocks"
+cd "$HOME/kickrocks"
+sh install.sh
 ```
 
-If Python is missing, the installer tries `apk add python3 ca-certificates`.
+The installer supports running from `~/kickrocks` itself or from a separate
+folder/archive. If Python is missing, it tries `apk add python3 ca-certificates`.
 If APK repositories are broken, repair repositories first; do not use random
 mirrors or force-install incompatible packages.
+
+Alternatively, extract the ZIP in iSH's accessible Files location, or place the
+three files (`install.sh`, `kickrocks`, `kickrocks.py`) in one folder. In iSH,
+`cd` into that folder and run:
+
+```sh
+sh install.sh
+```
 
 ## Start
 
