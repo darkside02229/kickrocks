@@ -1,4 +1,4 @@
-# OZY INTEL — iSH Edition
+# Kickrocks — iSH Edition
 
 Local-first OSINT, file forensics, network diagnostics, heuristic analysis,
 local IOC matching, and report generation for iSH on iPad.
@@ -6,7 +6,7 @@ local IOC matching, and report generation for iSH on iPad.
 ## Install
 
 1. Extract this ZIP in iSH's accessible Files location, or place the three files
-   (`install.sh`, `ozy`, `ozy_intel.py`) in one folder.
+   (`install.sh`, `kickrocks`, `kickrocks.py`) in one folder.
 2. In iSH, `cd` into that folder.
 3. Run:
 
@@ -22,13 +22,13 @@ mirrors or force-install incompatible packages.
 ## Start
 
 ```sh
-$HOME/ozy-intel/START-OZY.sh
+$HOME/kickrocks/START-KICKROCKS.sh
 ```
 
 Choose a menu item. To launch the local web dashboard:
 
 ```sh
-$HOME/ozy-intel/START-OZY.sh dashboard
+$HOME/kickrocks/START-KICKROCKS.sh dashboard
 ```
 
 Open `http://127.0.0.1:8765` in Safari on the same iPad. Leave iSH running.
@@ -37,13 +37,13 @@ Stop the server with Ctrl+C.
 ## Commands
 
 ```sh
-$HOME/ozy-intel/START-OZY.sh system
-$HOME/ozy-intel/START-OZY.sh osint example.com
-$HOME/ozy-intel/START-OZY.sh network example.com --port 443
-$HOME/ozy-intel/START-OZY.sh forensics "$HOME/Documents"
-$HOME/ozy-intel/START-OZY.sh analyze "paste text to examine"
-$HOME/ozy-intel/START-OZY.sh threat "$HOME/ozy-intel/logs/sample.txt"
-$HOME/ozy-intel/START-OZY.sh add-ioc suspicious.example --type domain --note "user supplied indicator"
+$HOME/kickrocks/START-KICKROCKS.sh system
+$HOME/kickrocks/START-KICKROCKS.sh osint example.com
+$HOME/kickrocks/START-KICKROCKS.sh network example.com --port 443
+$HOME/kickrocks/START-KICKROCKS.sh forensics "$HOME/Documents"
+$HOME/kickrocks/START-KICKROCKS.sh analyze "paste text to examine"
+$HOME/kickrocks/START-KICKROCKS.sh threat "$HOME/kickrocks/logs/sample.txt"
+$HOME/kickrocks/START-KICKROCKS.sh add-ioc suspicious.example --type domain --note "user supplied indicator"
 ```
 
 ## Modules and limits
@@ -60,7 +60,7 @@ $HOME/ozy-intel/START-OZY.sh add-ioc suspicious.example --type domain --note "us
   intent or attribution.
 - Threat: matches text against indicators you add to `data/iocs.json`.
   It does not download threat feeds automatically; validate indicators.
-- Reports: JSON and Markdown saved under `~/ozy-intel/reports`.
+- Reports: JSON and Markdown saved under `~/kickrocks/reports`.
 
 ## Safety and privacy
 
