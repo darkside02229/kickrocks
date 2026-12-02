@@ -11,7 +11,7 @@ if ! command -v python3 >/dev/null 2>&1; then
   apk add python3 ca-certificates
 fi
 BASE="${HOME}/kickrocks"
-mkdir -p "$BASE"/{data,reports,cases,logs}
+mkdir -p "$BASE/data" "$BASE/reports" "$BASE/cases" "$BASE/logs"
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 cp "$SCRIPT_DIR/kickrocks.py" "$BASE/kickrocks.py"
 cp "$SCRIPT_DIR/kickrocks" "$BASE/kickrocks"
