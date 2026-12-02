@@ -1,6 +1,6 @@
 #!/bin/sh
+# Backward-compatible entry point for installations using the former `ozy` command.
 set -eu
 HERE="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
-export OZY_HOME="${OZY_HOME:-$HOME/ozy-intel}"
-mkdir -p "$OZY_HOME"/{data,reports,cases}
-exec python3 "$HERE/ozy_intel.py" "$@"
+export KICKROCKS_HOME="${KICKROCKS_HOME:-$HOME/kickrocks}"
+exec python3 "$HERE/kickrocks.py" "$@"
