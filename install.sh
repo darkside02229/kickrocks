@@ -13,8 +13,15 @@ fi
 BASE="${HOME}/kickrocks"
 mkdir -p "$BASE/data" "$BASE/reports" "$BASE/cases" "$BASE/logs"
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
-cp "$SCRIPT_DIR/kickrocks.py" "$BASE/kickrocks.py"
-cp "$SCRIPT_DIR/kickrocks" "$BASE/kickrocks"
+# Allow installation directly from ~/kickrocks as well as from a separate
+# checkout or extracted archive. Avoid cp errors when source and destination
+# are the same file.
+if [ "$SCRIPT_DIR/kickrocks.py" != "$BASE/kickrocks.py" ]; then
+  cp "$SCRIPT_DIR/kickrocks.py" "$BASE/kickrocks.py"
+fi
+if [ "$SCRIPT_DIR/kickrocks" != "$BASE/kickrocks" ]; then
+  cp "$SCRIPT_DIR/kickrocks" "$BASE/kickrocks"
+fi
 chmod 700 "$BASE/kickrocks" "$BASE/kickrocks.py"
 if [ ! -f "$BASE/data/iocs.json" ]; then printf '[]\n' > "$BASE/data/iocs.json"; fi
 cat > "$BASE/START-KICKROCKS.sh" <<'EOF'
